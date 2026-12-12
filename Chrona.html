@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrona - Calendar App</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configure Tailwind to use Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 flex flex-col min-h-screen">
+
+    <!-- Minimal Navigation Header -->
+    <header class="w-full py-6 px-6 sm:px-10 max-w-7xl mx-auto flex items-center justify-between">
+        <!-- Brand Logo -->
+        <a href="#home" id="brandLogoLink" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm group-hover:bg-indigo-700 transition-colors">
+                <!-- Clean Calendar Icon Mark -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                </svg>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-slate-900">Chrona</span>
+        </a>
+
+        <!-- Subtle Status Badge -->
+        <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-600 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/80 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Chrona 2.0 &bull; Smart Scheduling
+        </div>
+    </header>
+
+    <!-- Main Landing Page View -->
+    <main id="homeView" class="flex-grow flex items-center justify-center px-6 sm:px-10 py-10 sm:py-16 relative overflow-hidden">
+        
+        <!-- Subtle Decorative Background Glow -->
+        <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none flex items-center justify-center">
+            <div class="w-[38rem] h-[38rem] bg-indigo-200/30 rounded-full blur-3xl"></div>
+        </div>
+
+        <!-- Hero Content Container -->
+        <div class="max-w-3xl mx-auto text-center">
+            
+            <!-- Pill Tag -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold mb-7 shadow-xs">
+                <span>Effortless time management</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-6">
+                Master your schedule, <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">reclaim your day.</span>
+            </h1>
+
+            <!-- Brief Subtext -->
+            <p class="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10 font-normal">
+                Chrona brings all your calendars, meetings, and focus blocks into one calm, intelligent timeline designed to keep your week effortlessly organized.
+            </p>
+
+            <!-- Action Buttons Container (Strictly 2 buttons on the landing page) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                
+                <!-- Privacy Policy Button -->
+                <button 
+                    id="privacyBtn"
+                    type="button"
+                    class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-semibold text-white bg-indigo-600 rounded-xl shadow-md shadow-indigo-600/20 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/30 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer"
+                >
+                    <!-- Shield Check Icon -->
+                    <svg class="w-4 h-4 text-indigo-200 group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                    </svg>
+                    <span>Privacy Policy</span>
+                </button>
+
+                <!-- Terms Of Service Button -->
+                <button 
+                    id="termsBtn"
+                    type="button"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl shadow-xs hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2 cursor-pointer"
+                >
+                    <!-- Document Text Icon -->
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                    </svg>
+                    <span>Terms Of Service</span>
+                </button>
+
+            </div>
+
+            <!-- Subtle Trust Note -->
+            <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                Syncs with Google, Apple &amp; Outlook &bull; Free forever for personal use
+            </p>
+
+            <!-- Subtle Modern Calendar UI Preview Card -->
+            <div class="mt-12 max-w-xl mx-auto bg-white/90 backdrop-blur-xs border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-lg shadow-slate-200/50 text-left">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Today</span>
+                        <span class="text-xs text-slate-400">&bull; Saturday, Dec 12</span>
+                    </div>
+                    <span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">3 hrs focus time open</span>
+                </div>
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100/80">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-8 rounded-full bg-indigo-600"></span>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800">Product Design Sync</p>
+                                <p class="text-[11px] text-slate-500">10:00 AM &ndash; 10:45 AM &bull; Video Call</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-medium text-indigo-700 bg-white px-2 py-0.5 rounded-md border border-indigo-100">Team</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-8 rounded-full bg-violet-500"></span>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800">Deep Work: Q1 Roadmap</p>
+                                <p class="text-[11px] text-slate-500">1:00 PM &ndash; 3:00 PM &bull; Auto-protected</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-medium text-slate-600 bg-white px-2 py-0.5 rounded-md border border-slate-200/70">Focus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Subpage 1: Privacy Policy for Chrona -->
+    <section id="privacyView" aria-labelledby="privacyPageTitle" class="hidden flex-grow px-6 sm:px-10 py-8 sm:py-12">
+        <div class="max-w-3xl mx-auto">
+            <!-- Back to Home Navigation Link -->
+            <div class="mb-6 flex items-center justify-between">
+                <a href="#home" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-white border border-slate-200/80 px-4 py-2 rounded-xl shadow-xs hover:bg-slate-50 transition-colors">
+                    <span>&larr; Back to Home</span>
+                </a>
+                <a href="#terms-of-service" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+                    Terms of Service &rarr;
+                </a>
+            </div>
+
+            <!-- Document Container -->
+            <article class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm text-slate-700 leading-relaxed">
+                <h1 id="privacyPageTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-5">
+                    Privacy Policy for Chrona
+                </h1>
+
+                <!-- Document Metadata -->
+                <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-4 sm:p-5 mb-6 text-sm space-y-1 text-slate-700">
+                    <p><strong class="font-semibold text-slate-900">Effective Date:</strong> December 11, 2026</p>
+                    <p><strong class="font-semibold text-slate-900">Developer:</strong> Amfie Media</p>
+                    <p><strong class="font-semibold text-slate-900">App Package:</strong> <code class="font-mono text-xs sm:text-sm text-slate-800 bg-slate-200/60 px-1.5 py-0.5 rounded">com.amfiemedia.chrona.app</code></p>
+                    <p><strong class="font-semibold text-slate-900">Contact:</strong> <a href="mailto:amfie.videos@gmail.com" class="font-mono text-xs sm:text-sm text-indigo-600 hover:underline">amfie.videos@gmail.com</a></p>
+                </div>
+
+                <p class="mb-7 text-sm sm:text-base text-slate-700">
+                    Chrona ("we," "our," or "us") respects your privacy. This Privacy Policy explains what information Chrona collects, how it is used and stored, and your rights regarding your data.
+                </p>
+
+                <!-- Section 1 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">1. Information We Collect</h2>
+                    <p class="text-sm sm:text-base mb-3">When you use Chrona, we only collect information you choose to provide:</p>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+                        <li>
+                            <strong class="font-semibold text-slate-900">Account Information:</strong> When you sign in with Google, we receive your Google account display name, email address, and unique user identifier to authenticate your account and sync your data across devices.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Calendar &amp; Journal Data:</strong> Calendar events, custom tags, daily notes, checklists, and daily mood/emotion check-ins you enter.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Health &amp; Wellness Data:</strong> Menstrual cycle/period logs and symptoms, water intake logs, weight, height, and optional body fat entries (for BMI calculation), and medication/pill schedules and dose logs.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Personalization &amp; Uploaded Photos:</strong> Theme preferences, unit settings, companion pet progress, and optional images you select via Android's Photo Picker for your avatar or companion pet. Chrona only accesses the specific photos you choose and does not browse or read your device's photo gallery.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Shared Spaces (Optional):</strong> If you create or join a Shared Space, only the events, unlocked notes, or cycle entries you explicitly choose to share in that space are visible to invited members of that space. Locked daily notes are never shared.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Device &amp; Security Settings:</strong> Optional Note Lock PINs are stored as salted cryptographic hashes. If you enable biometric unlock, authentication is handled entirely by Android; Chrona never accesses or stores your fingerprint or facial data.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 2 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">2. How We Use Your Information</h2>
+                    <p class="text-sm sm:text-base mb-3">We use your information strictly to provide and maintain Chrona's features:</p>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base mb-4">
+                        <li>Syncing your calendar, notes, wellness logs, and preferences across your devices.</li>
+                        <li>Computing cycle predictions, BMI, hydration progress, and companion pet streaks/XP.</li>
+                        <li>Delivering local reminders, home-screen agenda widget updates, and notifications you configure.</li>
+                    </ul>
+                    <p class="text-sm sm:text-base bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 text-slate-800">
+                        <em class="italic font-medium">Wellness Disclaimer:</em> Chrona is a personal organization and wellness tracking tool. It is not a medical device and does not provide medical advice, diagnosis, or treatment.
+                    </p>
+                </section>
+
+                <!-- Section 3 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">3. Data Storage, Security &amp; Third-Party Services</h2>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+                        <li>
+                            <strong class="font-semibold text-slate-900">Cloud Sync:</strong> Your account and synced data are stored using <strong class="font-semibold text-slate-900">Google Firebase (Firebase Authentication and Cloud Firestore)</strong> with encryption in transit (TLS/HTTPS) and owner-restricted database access rules.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Local Storage:</strong> Cached preferences, widget snapshots, and scheduled reminder alarms are stored locally on your device.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">No Data Selling or Ads:</strong> We do <strong class="font-semibold text-slate-900">not</strong> sell, rent, or trade your personal or health data to third parties, advertisers, or data brokers.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 4 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">4. Data Retention &amp; Deletion</h2>
+                    <p class="text-sm sm:text-base">
+                        Your data is retained as long as your account remains active so it remains available across devices. You can delete individual events, weight logs, medications, tags, or shared spaces directly inside the app. To request complete deletion of your Chrona account and all associated cloud data, email <a href="mailto:amfie.videos@gmail.com" class="font-mono text-xs sm:text-sm text-indigo-600 hover:underline">amfie.videos@gmail.com</a> with the subject line <strong class="font-semibold text-slate-900">"Chrona Account Deletion Request"</strong> from your sign-in email address, and we will permanently delete your account and cloud records within 30 days.
+                    </p>
+                </section>
+
+                <!-- Section 5 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">5. Children's Privacy</h2>
+                    <p class="text-sm sm:text-base">
+                        Chrona is not directed to children under 13 (or the minimum digital consent age in your region), and we do not knowingly collect personal information from children under that age.
+                    </p>
+                </section>
+
+                <!-- Section 6 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">6. Changes to This Policy</h2>
+                    <p class="text-sm sm:text-base">
+                        We may update this Privacy Policy from time to time. The updated version will be indicated by the "Effective Date" at the top of this page.
+                    </p>
+                </section>
+
+                <!-- Section 7 -->
+                <section>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">7. Contact Us</h2>
+                    <p class="text-sm sm:text-base">
+                        If you have any questions about this Privacy Policy or your data, contact us at <a href="mailto:amfie@amfiemedia.com" class="font-mono text-xs sm:text-sm text-indigo-600 hover:underline">amfie@amfiemedia.com</a>
+                    </p>
+                </section>
+            </article>
+        </div>
+    </section>
+
+    <!-- Subpage 2: Terms of Service for Chrona -->
+    <section id="termsView" aria-labelledby="termsPageTitle" class="hidden flex-grow px-6 sm:px-10 py-8 sm:py-12">
+        <div class="max-w-3xl mx-auto">
+            <!-- Back to Home Navigation Link -->
+            <div class="mb-6 flex items-center justify-between">
+                <a href="#home" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 bg-white border border-slate-200/80 px-4 py-2 rounded-xl shadow-xs hover:bg-slate-50 transition-colors">
+                    <span>&larr; Back to Home</span>
+                </a>
+                <a href="#privacy-policy" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">
+                    &larr; Privacy Policy
+                </a>
+            </div>
+
+            <!-- Document Container -->
+            <article class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm text-slate-700 leading-relaxed">
+                <h1 id="termsPageTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-5">
+                    Terms of Service for Chrona
+                </h1>
+
+                <!-- Document Metadata -->
+                <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-4 sm:p-5 mb-6 text-sm space-y-1 text-slate-700">
+                    <p><strong class="font-semibold text-slate-900">Effective Date:</strong> December 11, 2026</p>
+                    <p><strong class="font-semibold text-slate-900">Developer:</strong> Amfie Media</p>
+                    <p><strong class="font-semibold text-slate-900">App Package:</strong> <code class="font-mono text-xs sm:text-sm text-slate-800 bg-slate-200/60 px-1.5 py-0.5 rounded">com.amfiemedia.chrona.app</code></p>
+                    <p><strong class="font-semibold text-slate-900">Contact:</strong> <a href="mailto:amfie.videos@gmail.com" class="font-mono text-xs sm:text-sm text-indigo-600 hover:underline">amfie.videos@gmail.com</a></p>
+                </div>
+
+                <p class="mb-7 text-sm sm:text-base text-slate-700">
+                    By downloading, accessing, or using Chrona ("the App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.
+                </p>
+
+                <!-- Section 1 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">1. Eligibility</h2>
+                    <p class="text-sm sm:text-base">
+                        You must be at least 13 years old (or the minimum legal age required to consent to digital services in your country) to use Chrona. If you are under the age of majority in your jurisdiction, you must have permission from a parent or legal guardian.
+                    </p>
+                </section>
+
+                <!-- Section 2 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">2. Description of the Service</h2>
+                    <p class="text-sm sm:text-base">
+                        Chrona is a personal organization and wellness companion app that provides calendar scheduling, daily notes and emotion check-ins, hydration, weight/BMI, menstrual cycle, and medication tracking, local reminders, a home-screen agenda widget, customizable themes, avatars, companion pets, and optional Shared Spaces.
+                    </p>
+                </section>
+
+                <!-- Section 3 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">3. Health, Wellness &amp; Reminder Disclaimer</h2>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+                        <li>
+                            <strong class="font-semibold text-slate-900">Not Medical Advice:</strong> Chrona is designed strictly for personal tracking and informational purposes. It is not a medical device and does not provide medical advice, diagnosis, treatment, or clinical recommendations. Always consult a qualified healthcare professional regarding any medical condition, medication, or health decision.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Cycle &amp; Fertility Predictions:</strong> Period and fertile-window estimates are mathematical approximations based on logged history and must not be used as a form of contraception or to prevent/achieve pregnancy.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Reminders &amp; Alarms:</strong> Notification and medication reminders depend on your device settings, battery optimization rules, and operating system permissions. Do not rely on Chrona as your sole reminder mechanism for critical or life-sustaining medications.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 4 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">4. Accounts &amp; Security</h2>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+                        <li>
+                            Certain features require signing in (such as with Google Sign-In) to sync your data across devices via Firebase.
+                        </li>
+                        <li>
+                            You are responsible for maintaining the security of your device, sign-in account, and optional Note Lock PIN, and for all activity that occurs under your account.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 5 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">5. User Content, Uploaded Photos &amp; Shared Spaces</h2>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+                        <li>
+                            <strong class="font-semibold text-slate-900">Your Ownership:</strong> You retain full ownership of the events, notes, wellness logs, and custom avatar/pet photos ("User Content") you create or upload in Chrona.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">License to Operate the App:</strong> You grant Amfie Media a limited, non-exclusive license to store, process, and transmit your User Content solely as necessary to operate, sync, and display the App to you (and to members of Shared Spaces you explicitly join or create).
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Your Responsibility:</strong> You confirm that you have the right to upload any images you select for your avatar or companion pet, and that your User Content does not violate applicable laws or third-party rights.
+                        </li>
+                        <li>
+                            <strong class="font-semibold text-slate-900">Shared Spaces:</strong> You control who receives your Shared Space invite codes and what categories are shared. Amfie Media is not responsible for how invited collaborators view or use information you choose to share with them.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 6 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">6. Acceptable Use</h2>
+                    <p class="text-sm sm:text-base mb-3">You agree not to:</p>
+                    <ul class="list-disc pl-5 space-y-2.5 text-sm sm:text-base">
+                        <li>
+                            Attempt to bypass authentication, security rules, or access another user's private data.
+                        </li>
+                        <li>
+                            Reverse engineer, decompile, disrupt, or overload the App or its backend infrastructure.
+                        </li>
+                        <li>
+                            Use the App for any unlawful, abusive, or fraudulent purpose.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 7 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">7. Intellectual Property</h2>
+                    <p class="text-sm sm:text-base">
+                        All software, user interface designs, branding, bundled artwork, companion pet illustrations, and visual assets included in Chrona (excluding your User Content) are the property of Amfie Media and are protected by applicable intellectual property laws.
+                    </p>
+                </section>
+
+                <!-- Section 8 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">8. Third-Party Services</h2>
+                    <p class="text-sm sm:text-base">
+                        Chrona relies on third-party platform services—including Google Play Services, Android Credential Manager, and Google Firebase—for sign-in and cloud synchronization. Your use of those services is also subject to Google's applicable terms and policies.
+                    </p>
+                </section>
+
+                <!-- Section 9 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">9. Account Deletion &amp; Termination</h2>
+                    <p class="text-sm sm:text-base">
+                        You may stop using Chrona at any time. To request permanent deletion of your account and cloud-stored data, email <a href="mailto:amfie.videos@gmail.com" class="font-mono text-xs sm:text-sm text-indigo-600 hover:underline">amfie.videos@gmail.com</a> with the subject line <strong class="font-semibold text-slate-900">"Chrona Account Deletion Request"</strong> from your account email address. We reserve the right to suspend or terminate access if an account is used to violate these Terms or compromise service security.
+                    </p>
+                </section>
+
+                <!-- Section 10 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">10. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+                    <p class="text-sm sm:text-base">
+                        Chrona is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, whether express or implied, including merchantability, fitness for a particular purpose, or uninterrupted availability. To the maximum extent permitted by law, Amfie Media shall not be liable for any indirect, incidental, consequential, or special damages, loss of data, missed reminders, or health outcomes arising from your use of or inability to use the App.
+                    </p>
+                </section>
+
+                <!-- Section 11 -->
+                <section class="mb-7">
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">11. Changes to These Terms</h2>
+                    <p class="text-sm sm:text-base">
+                        We may update these Terms from time to time. Continued use of Chrona after the updated "Effective Date" constitutes acceptance of the revised Terms.
+                    </p>
+                </section>
+
+                <!-- Section 12 -->
+                <section>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">12. Contact Us</h2>
+                    <p class="text-sm sm:text-base">
+                        If you have questions about these Terms of Service, contact Amfie Media at <a href="mailto:amfie.videos@gmail.com" class="font-mono text-xs sm:text-sm text-indigo-600 hover:underline">amfie.videos@gmail.com</a>.
+                    </p>
+                </section>
+            </article>
+        </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full py-6 px-6 text-center text-xs text-slate-400 border-t border-slate-200/60">
+        &copy; 2026 Amfie Media &middot; Chrona - Calendar App
+    </footer>
+
+    <!-- Client-Side Hash Subpage Router -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const privacyBtn = document.getElementById('privacyBtn');
+            const termsBtn = document.getElementById('termsBtn');
+            const homeView = document.getElementById('homeView');
+            const privacyView = document.getElementById('privacyView');
+            const termsView = document.getElementById('termsView');
+
+            function renderRoute() {
+                try {
+                    const hash = window.location.hash.toLowerCase();
+
+                    // Hide all views first
+                    homeView.classList.add('hidden');
+                    privacyView.classList.add('hidden');
+                    termsView.classList.add('hidden');
+
+                    if (hash === '#privacy-policy') {
+                        privacyView.classList.remove('hidden');
+                        document.title = 'Privacy Policy for Chrona';
+                    } else if (hash === '#terms-of-service') {
+                        termsView.classList.remove('hidden');
+                        document.title = 'Terms of Service for Chrona';
+                    } else {
+                        homeView.classList.remove('hidden');
+                        document.title = 'Chrona - Calendar App';
+                    }
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } catch (err) {
+                    console.error('Routing error:', err);
+                }
+            }
+
+            // Navigate via the two landing page buttons
+            privacyBtn.addEventListener('click', () => {
+                window.location.hash = '#privacy-policy';
+            });
+
+            termsBtn.addEventListener('click', () => {
+                window.location.hash = '#terms-of-service';
+            });
+
+            // Handle browser back/forward buttons and direct hash links
+            window.addEventListener('hashchange', renderRoute);
+
+            // Render initial route on page load
+            renderRoute();
+        });
+    </script>
+</body>
+</html>
